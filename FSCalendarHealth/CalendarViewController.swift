@@ -54,10 +54,11 @@ final class CalendarViewController: UIViewController {
 extension CalendarViewController: FSCalendarDataSource {
 
     func calendar(_ calendar: FSCalendar, subtitleFor date: Date) -> String? {
-        guard let steps = stepData.steps(on: date) else {
-            return "–"
+        switch stepData.entry(on: date) {
+        case .outsideRange: nil
+        case .missing: "–"
+        case .steps(let count): count.formatted()
         }
-        return steps.formatted()
     }
 }
 
@@ -69,6 +70,6 @@ extension CalendarViewController: FSCalendarDelegateAppearance {
         appearance: FSCalendarAppearance,
         subtitleDefaultColorFor date: Date
     ) -> UIColor? {
-        stepData.steps(on: date) == nil ? .tertiaryLabel : .secondaryLabel
+        stepData.entry(on: date) == .missing ? .tertiaryLabel : .secondaryLabel
     }
 }

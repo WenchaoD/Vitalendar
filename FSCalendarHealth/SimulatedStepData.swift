@@ -22,13 +22,12 @@ struct SimulatedStepData {
         calendar.date(from: DateComponents(year: Self.year, month: Self.month, day: 1))!
     }
 
-    /// Returns the step count for a date, or `nil` if there is no data for it.
-    func steps(on date: Date) -> Int? {
+    func entry(on date: Date) -> DayEntry {
         let parts = calendar.dateComponents([.year, .month, .day], from: date)
         guard parts.year == Self.year, parts.month == Self.month,
               let day = parts.day, Self.dailySteps.indices.contains(day - 1) else {
-            return nil
+            return .outsideRange
         }
-        return Self.dailySteps[day - 1]
+        return Self.dailySteps[day - 1].map(DayEntry.steps) ?? .missing
     }
 }
