@@ -48,6 +48,29 @@ final class SimulatedStepDataTests: XCTestCase {
         XCTAssertEqual(store.entry(on: date(2026, 11, 20)), .steps(6128))
     }
 
+    func testOnlyTheLateBatchIsLate() {
+        store.add(SimulatedStepData(calendar: calendar).lateBatch)
+        for day in 1...30 {
+            XCTAssertEqual(store.daysLate(on: date(2026, 11, day)), day == 17 ? 3 : 0, "November \(day)")
+        }
+    }
+
+    func testSummaryBeforeAndAfterTheLateBatch() {
+        XCTAssertEqual(
+            store.summary(),
+            StepSummary(onTimeDays: 26, lateDays: 0, missingDays: 4, totalSteps: 190_723, highestCount: 12_384)
+        )
+        XCTAssertEqual(store.summary().average, 7336)
+
+        store.add(SimulatedStepData(calendar: calendar).lateBatch)
+        XCTAssertEqual(
+            store.summary(),
+            StepSummary(onTimeDays: 26, lateDays: 1, missingDays: 3, totalSteps: 198_268, highestCount: 12_384)
+        )
+        XCTAssertEqual(store.summary().average, 7343)
+        XCTAssertEqual(store.summary().averageCountingMissingAsZero, 6609)
+    }
+
     private func date(_ year: Int, _ month: Int, _ day: Int) -> Date {
         calendar.date(year, month, day)
     }

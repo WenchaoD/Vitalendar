@@ -78,6 +78,58 @@ final class StepStoreTests: XCTestCase {
         XCTAssertEqual(store.entry(on: calendar.date(2026, 11, 10)), .steps(4200))
     }
 
+    func testAddReportsWhatWasNewAndWhatWasRepeated() {
+        let first = reading("a", measuredAt: calendar.date(2026, 11, 10, 9), steps: 1000)
+        let second = reading("b", measuredAt: calendar.date(2026, 11, 10, 18), steps: 500)
+
+        XCTAssertEqual(store.add([first]), UploadResult(added: [first], repeatCount: 0))
+        XCTAssertEqual(store.add([first, second]), UploadResult(added: [second], repeatCount: 1))
+        XCTAssertEqual(store.add([first, second]), UploadResult(added: [], repeatCount: 2))
+    }
+
+    // MARK: - Readings of a day
+
+    func testReadingsAreListedInTheOrderTheyWereMeasured() {
+        let morning = reading("a", measuredAt: calendar.date(2026, 11, 10, 9), steps: 1000)
+        let evening = reading("b", measuredAt: calendar.date(2026, 11, 10, 18), steps: 500)
+        store.add([evening, morning])
+        XCTAssertEqual(store.readings(on: calendar.date(2026, 11, 10)), [morning, evening])
+        XCTAssertEqual(store.readings(on: calendar.date(2026, 11, 11)), [])
+    }
+
+    func testOneLateReadingMakesTheDayLate() {
+        store.add([
+            reading("on time", measuredAt: calendar.date(2026, 11, 10, 9), steps: 1000),
+            StepReading(
+                id: "late",
+                measuredAt: calendar.date(2026, 11, 10, 18),
+                receivedAt: calendar.date(2026, 11, 12, 8),
+                steps: 500
+            )
+        ])
+        XCTAssertEqual(store.daysLate(on: calendar.date(2026, 11, 10)), 2)
+        XCTAssertEqual(store.daysLate(on: calendar.date(2026, 11, 11)), 0)
+    }
+
+    // MARK: - Summary
+
+    func testAverageLeavesOutMissingDaysButCountsZeroDays() {
+        store.add([
+            reading("a", measuredAt: calendar.date(2026, 11, 10, 9), steps: 3000),
+            reading("b", measuredAt: calendar.date(2026, 11, 11, 9), steps: 0)
+        ])
+        let summary = store.summary()
+        XCTAssertEqual(summary.average, 1500)
+        XCTAssertEqual(summary.averageCountingMissingAsZero, 100)
+        XCTAssertEqual(summary.onTimeDays, 2)
+        XCTAssertEqual(summary.missingDays, 28)
+    }
+
+    func testEmptyStoreHasNoAverage() {
+        XCTAssertNil(store.summary().average)
+        XCTAssertEqual(store.summary().missingDays, 30)
+    }
+
     // MARK: - Day boundaries
 
     func testReadingsAroundMidnightGoToTheirOwnDays() {
