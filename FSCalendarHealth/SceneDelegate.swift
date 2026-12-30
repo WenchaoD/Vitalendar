@@ -10,8 +10,12 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         options connectionOptions: UIScene.ConnectionOptions
     ) {
         guard let windowScene = scene as? UIWindowScene else { return }
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .current
         let window = UIWindow(windowScene: windowScene)
-        window.rootViewController = UINavigationController(rootViewController: CalendarViewController())
+        window.rootViewController = UINavigationController(
+            rootViewController: CalendarViewController(calendar: calendar)
+        )
         window.makeKeyAndVisible()
         self.window = window
     }

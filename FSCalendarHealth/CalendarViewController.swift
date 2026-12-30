@@ -3,9 +3,22 @@ import UIKit
 
 final class CalendarViewController: UIViewController {
 
-    private let stepData = SimulatedStepData()
+    private let stepData: SimulatedStepData
+    private var store: StepStore
     private let calendarView = FSCalendar()
     private let noticeLabel = UILabel()
+
+    /// FSCalendar uses the device's time zone, so `calendar` should too.
+    init(calendar: Calendar) {
+        stepData = SimulatedStepData(calendar: calendar)
+        store = stepData.makeStore()
+        super.init(nibName: nil, bundle: nil)
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) is not supported")
+    }
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -54,7 +67,7 @@ final class CalendarViewController: UIViewController {
 extension CalendarViewController: FSCalendarDataSource {
 
     func calendar(_ calendar: FSCalendar, subtitleFor date: Date) -> String? {
-        switch stepData.entry(on: date) {
+        switch store.entry(on: date) {
         case .outsideRange: nil
         case .missing: "–"
         case .steps(let count): count.formatted()
@@ -70,6 +83,6 @@ extension CalendarViewController: FSCalendarDelegateAppearance {
         appearance: FSCalendarAppearance,
         subtitleDefaultColorFor date: Date
     ) -> UIColor? {
-        stepData.entry(on: date) == .missing ? .tertiaryLabel : .secondaryLabel
+        store.entry(on: date) == .missing ? .tertiaryLabel : .secondaryLabel
     }
 }

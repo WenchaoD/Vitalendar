@@ -3,36 +3,43 @@ import XCTest
 
 final class SimulatedStepDataTests: XCTestCase {
 
-    private let stepData = SimulatedStepData()
+    private let calendar = Calendar.gregorian(in: "America/Los_Angeles")
+    private lazy var store = SimulatedStepData(calendar: calendar).makeStore()
+
+    func testStoreKeepsEveryDailyValue() {
+        for (index, steps) in SimulatedStepData.dailySteps.enumerated() {
+            let expected = steps.map(DayEntry.steps) ?? .missing
+            XCTAssertEqual(store.entry(on: date(2026, 11, index + 1)), expected, "November \(index + 1)")
+        }
+    }
 
     func testDaysWithoutDataAreMissing() {
         for day in [5, 6, 17, 24] {
-            XCTAssertEqual(stepData.entry(on: date(2026, 11, day)), .missing, "November \(day)")
+            XCTAssertEqual(store.entry(on: date(2026, 11, day)), .missing, "November \(day)")
         }
     }
 
     func testRecordedZeroIsNotMissing() {
         for day in [9, 21] {
-            XCTAssertEqual(stepData.entry(on: date(2026, 11, day)), .steps(0), "November \(day)")
+            XCTAssertEqual(store.entry(on: date(2026, 11, day)), .steps(0), "November \(day)")
         }
     }
 
     func testFirstAndLastDaysAreInsideTheRange() {
-        XCTAssertEqual(stepData.entry(on: date(2026, 11, 1)), .steps(6240))
-        XCTAssertEqual(stepData.entry(on: date(2026, 11, 30)), .steps(7196))
+        XCTAssertEqual(store.entry(on: date(2026, 11, 1)), .steps(6240))
+        XCTAssertEqual(store.entry(on: date(2026, 11, 30)), .steps(7196))
     }
 
     func testDaysNextToTheRangeAreOutsideIt() {
-        XCTAssertEqual(stepData.entry(on: date(2026, 10, 31)), .outsideRange)
-        XCTAssertEqual(stepData.entry(on: date(2026, 12, 1)), .outsideRange)
+        XCTAssertEqual(store.entry(on: date(2026, 10, 31)), .outsideRange)
+        XCTAssertEqual(store.entry(on: date(2026, 12, 1)), .outsideRange)
     }
 
     func testSameMonthInAnotherYearIsOutsideTheRange() {
-        XCTAssertEqual(stepData.entry(on: date(2025, 11, 5)), .outsideRange)
+        XCTAssertEqual(store.entry(on: date(2025, 11, 5)), .outsideRange)
     }
 
     private func date(_ year: Int, _ month: Int, _ day: Int) -> Date {
-        let calendar = Calendar(identifier: .gregorian)
-        return calendar.date(from: DateComponents(year: year, month: month, day: day))!
+        calendar.date(year, month, day)
     }
 }

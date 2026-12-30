@@ -16,18 +16,35 @@ struct SimulatedStepData {
         8011, 7196
     ]
 
-    private let calendar = Calendar(identifier: .gregorian)
+    let calendar: Calendar
 
     var firstDay: Date {
         calendar.date(from: DateComponents(year: Self.year, month: Self.month, day: 1))!
     }
 
-    func entry(on date: Date) -> DayEntry {
-        let parts = calendar.dateComponents([.year, .month, .day], from: date)
-        guard parts.year == Self.year, parts.month == Self.month,
-              let day = parts.day, Self.dailySteps.indices.contains(day - 1) else {
-            return .outsideRange
+    /// One reading at noon for each day that has data, received an hour later.
+    var readings: [StepReading] {
+        Self.dailySteps.enumerated().compactMap { index, steps in
+            guard let steps else { return nil }
+            let day = index + 1
+            return StepReading(
+                id: "november-\(day)",
+                measuredAt: date(day: day, hour: 12),
+                receivedAt: date(day: day, hour: 13),
+                steps: steps
+            )
         }
-        return Self.dailySteps[day - 1].map(DayEntry.steps) ?? .missing
+    }
+
+    /// A store that covers the simulated month and holds its readings.
+    func makeStore() -> StepStore {
+        let nextMonth = calendar.date(byAdding: .month, value: 1, to: firstDay)!
+        var store = StepStore(calendar: calendar, range: firstDay..<nextMonth)
+        store.add(readings)
+        return store
+    }
+
+    private func date(day: Int, hour: Int) -> Date {
+        calendar.date(from: DateComponents(year: Self.year, month: Self.month, day: day, hour: hour))!
     }
 }
