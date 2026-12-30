@@ -18,11 +18,19 @@
 			remoteGlobalIDString = A10000000000000000000007;
 			remoteInfo = FSCalendarHealth;
 		};
+		A10000000000000000000036 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A10000000000000000000012 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A10000000000000000000007;
+			remoteInfo = FSCalendarHealth;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		A10000000000000000000002 /* FSCalendarHealth.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FSCalendarHealth.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A10000000000000000000019 /* FSCalendarHealthTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FSCalendarHealthTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000030 /* FSCalendarHealthUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FSCalendarHealthUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -34,6 +42,11 @@
 		A10000000000000000000021 /* FSCalendarHealthTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = FSCalendarHealthTests;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000031 /* FSCalendarHealthUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = FSCalendarHealthUITests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -54,6 +67,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A10000000000000000000033 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -62,6 +82,7 @@
 			children = (
 				A10000000000000000000003 /* FSCalendarHealth */,
 				A10000000000000000000021 /* FSCalendarHealthTests */,
+				A10000000000000000000031 /* FSCalendarHealthUITests */,
 				A10000000000000000000006 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -71,6 +92,7 @@
 			children = (
 				A10000000000000000000002 /* FSCalendarHealth.app */,
 				A10000000000000000000019 /* FSCalendarHealthTests.xctest */,
+				A10000000000000000000030 /* FSCalendarHealthUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -122,6 +144,27 @@
 			productReference = A10000000000000000000019 /* FSCalendarHealthTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		A10000000000000000000035 /* FSCalendarHealthUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A10000000000000000000038 /* Build configuration list for PBXNativeTarget "FSCalendarHealthUITests" */;
+			buildPhases = (
+				A10000000000000000000032 /* Sources */,
+				A10000000000000000000033 /* Frameworks */,
+				A10000000000000000000034 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A10000000000000000000037 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				A10000000000000000000031 /* FSCalendarHealthUITests */,
+			);
+			name = FSCalendarHealthUITests;
+			productName = FSCalendarHealthUITests;
+			productReference = A10000000000000000000030 /* FSCalendarHealthUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -131,6 +174,9 @@
 				BuildIndependentTargetsInParallel = 1;
 				TargetAttributes = {
 					A10000000000000000000025 = {
+						TestTargetID = A10000000000000000000007;
+					};
+					A10000000000000000000035 = {
 						TestTargetID = A10000000000000000000007;
 					};
 				};
@@ -154,6 +200,7 @@
 			targets = (
 				A10000000000000000000007 /* FSCalendarHealth */,
 				A10000000000000000000025 /* FSCalendarHealthTests */,
+				A10000000000000000000035 /* FSCalendarHealthUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -167,6 +214,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		A10000000000000000000023 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000000000000000000034 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -190,6 +244,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A10000000000000000000032 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -197,6 +258,11 @@
 			isa = PBXTargetDependency;
 			target = A10000000000000000000007 /* FSCalendarHealth */;
 			targetProxy = A10000000000000000000020 /* PBXContainerItemProxy */;
+		};
+		A10000000000000000000037 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A10000000000000000000007 /* FSCalendarHealth */;
+			targetProxy = A10000000000000000000036 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -310,6 +376,36 @@
 			};
 			name = Release;
 		};
+		A10000000000000000000039 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wenchaod.FSCalendarHealthUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = FSCalendarHealth;
+			};
+			name = Debug;
+		};
+		A10000000000000000000040 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wenchaod.FSCalendarHealthUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = FSCalendarHealth;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -336,6 +432,15 @@
 			buildConfigurations = (
 				A10000000000000000000028 /* Debug */,
 				A10000000000000000000029 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A10000000000000000000038 /* Build configuration list for PBXNativeTarget "FSCalendarHealthUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000000000000000000039 /* Debug */,
+				A10000000000000000000040 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

@@ -40,6 +40,16 @@
                ReferencedContainer = "container:FSCalendarHealth.xcodeproj">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "A10000000000000000000035"
+               BuildableName = "FSCalendarHealthUITests.xctest"
+               BlueprintName = "FSCalendarHealthUITests"
+               ReferencedContainer = "container:FSCalendarHealth.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction
