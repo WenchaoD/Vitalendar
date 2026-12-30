@@ -25,6 +25,7 @@ final class CalendarViewController: UIViewController {
 
     private func setUpCalendar() {
         calendarView.dataSource = self
+        calendarView.delegate = self
         calendarView.placeholderType = .none
         calendarView.appearance.titleDefaultColor = .label
         calendarView.appearance.subtitleDefaultColor = .secondaryLabel
@@ -57,5 +58,17 @@ extension CalendarViewController: FSCalendarDataSource {
             return "–"
         }
         return steps.formatted()
+    }
+}
+
+extension CalendarViewController: FSCalendarDelegateAppearance {
+
+    /// Makes the "no data" dash fainter than a recorded count. A recorded 0 looks like any other count.
+    func calendar(
+        _ calendar: FSCalendar,
+        appearance: FSCalendarAppearance,
+        subtitleDefaultColorFor date: Date
+    ) -> UIColor? {
+        stepData.steps(on: date) == nil ? .tertiaryLabel : .secondaryLabel
     }
 }
