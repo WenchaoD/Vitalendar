@@ -39,6 +39,15 @@ final class SimulatedStepDataTests: XCTestCase {
         XCTAssertEqual(store.entry(on: date(2025, 11, 5)), .outsideRange)
     }
 
+    func testLateBatchFillsNovember17AndCountsOnce() {
+        let stepData = SimulatedStepData(calendar: calendar)
+        store.add(stepData.lateBatch)
+        XCTAssertEqual(store.entry(on: date(2026, 11, 17)), .steps(7545))
+        store.add(stepData.lateBatch)
+        XCTAssertEqual(store.entry(on: date(2026, 11, 17)), .steps(7545))
+        XCTAssertEqual(store.entry(on: date(2026, 11, 20)), .steps(6128))
+    }
+
     private func date(_ year: Int, _ month: Int, _ day: Int) -> Date {
         calendar.date(year, month, day)
     }

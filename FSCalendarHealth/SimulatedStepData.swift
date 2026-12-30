@@ -36,6 +36,24 @@ struct SimulatedStepData {
         }
     }
 
+    /// Two readings measured on November 17, which has no data at first, and received on November 20.
+    var lateBatch: [StepReading] {
+        [
+            StepReading(
+                id: "november-17-late-morning",
+                measuredAt: date(day: 17, hour: 9),
+                receivedAt: date(day: 20, hour: 8),
+                steps: 3180
+            ),
+            StepReading(
+                id: "november-17-late-evening",
+                measuredAt: date(day: 17, hour: 18),
+                receivedAt: date(day: 20, hour: 8),
+                steps: 4365
+            )
+        ]
+    }
+
     /// A store that covers the simulated month and holds its readings.
     func makeStore() -> StepStore {
         let nextMonth = calendar.date(byAdding: .month, value: 1, to: firstDay)!

@@ -24,9 +24,23 @@ final class CalendarViewController: UIViewController {
         super.viewDidLoad()
         title = "Daily Steps"
         view.backgroundColor = .systemBackground
+        setUpSyncButton()
         setUpNoticeLabel()
         setUpCalendar()
         layOutViews()
+    }
+
+    private func setUpSyncButton() {
+        navigationItem.rightBarButtonItem = UIBarButtonItem(
+            title: "Sync late data",
+            primaryAction: UIAction { [weak self] _ in self?.syncLateData() }
+        )
+    }
+
+    /// Delivers the same late batch on every tap. Only the first delivery changes the total.
+    private func syncLateData() {
+        store.add(stepData.lateBatch)
+        calendarView.reloadData()
     }
 
     private func setUpNoticeLabel() {
