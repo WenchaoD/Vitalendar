@@ -10,11 +10,6 @@
 		A10000000000000000000001 /* FSCalendar in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000010 /* FSCalendar */; };
 /* End PBXBuildFile section */
 
-/* Begin PBXFileReference section */
-		A10000000000000000000002 /* FSCalendarHealth.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FSCalendarHealth.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		A10000000000000000000019 /* FSCalendarHealthTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FSCalendarHealthTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-/* End PBXFileReference section */
-
 /* Begin PBXContainerItemProxy section */
 		A10000000000000000000020 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -24,6 +19,11 @@
 			remoteInfo = FSCalendarHealth;
 		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		A10000000000000000000002 /* FSCalendarHealth.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FSCalendarHealth.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000019 /* FSCalendarHealthTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FSCalendarHealthTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		A10000000000000000000003 /* FSCalendarHealth */ = {

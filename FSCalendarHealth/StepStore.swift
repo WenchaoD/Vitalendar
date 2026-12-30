@@ -10,14 +10,16 @@ struct StepStore {
 
     /// Keyed by the start of the measured day. A day with no readings has no key.
     private var totals: [Date: Int] = [:]
+    private var storedIDs: Set<String> = []
 
     init(calendar: Calendar, range: Range<Date>) {
         self.calendar = calendar
         self.range = range
     }
 
+    /// Adds new readings. A reading whose id is already stored is ignored, so it counts once.
     mutating func add(_ readings: [StepReading]) {
-        for reading in readings {
+        for reading in readings where storedIDs.insert(reading.id).inserted {
             totals[calendar.startOfDay(for: reading.measuredAt), default: 0] += reading.steps
         }
     }

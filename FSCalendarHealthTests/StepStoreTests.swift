@@ -40,6 +40,44 @@ final class StepStoreTests: XCTestCase {
         XCTAssertEqual(store.entry(on: receivedDay), .missing)
     }
 
+    // MARK: - Duplicate data
+
+    func testRepeatedReadingCountsOnce() {
+        let repeated = reading("a", measuredAt: calendar.date(2026, 11, 10, 9), steps: 1000)
+        store.add([repeated, repeated])
+        store.add([repeated])
+        XCTAssertEqual(store.entry(on: calendar.date(2026, 11, 10)), .steps(1000))
+    }
+
+    func testDifferentReadingsOnOneDayAddUp() {
+        // The same step count twice is not a duplicate when the ids differ.
+        store.add([
+            reading("a", measuredAt: calendar.date(2026, 11, 10, 9), steps: 1000),
+            reading("b", measuredAt: calendar.date(2026, 11, 10, 18), steps: 1000)
+        ])
+        XCTAssertEqual(store.entry(on: calendar.date(2026, 11, 10)), .steps(2000))
+    }
+
+    func testLateBatchDeliveredTwiceCountsOnce() {
+        let batch = [
+            StepReading(
+                id: "late-1",
+                measuredAt: calendar.date(2026, 11, 10, 9),
+                receivedAt: calendar.date(2026, 11, 14, 8),
+                steps: 3000
+            ),
+            StepReading(
+                id: "late-2",
+                measuredAt: calendar.date(2026, 11, 10, 18),
+                receivedAt: calendar.date(2026, 11, 14, 8),
+                steps: 1200
+            )
+        ]
+        store.add(batch)
+        store.add(batch)
+        XCTAssertEqual(store.entry(on: calendar.date(2026, 11, 10)), .steps(4200))
+    }
+
     // MARK: - Day boundaries
 
     func testReadingsAroundMidnightGoToTheirOwnDays() {
