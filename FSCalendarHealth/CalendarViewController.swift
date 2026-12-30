@@ -53,6 +53,9 @@ final class CalendarViewController: UIViewController {
 extension CalendarViewController: FSCalendarDataSource {
 
     func calendar(_ calendar: FSCalendar, subtitleFor date: Date) -> String? {
-        stepData.steps(on: date).map { $0.formatted() }
+        guard let steps = stepData.steps(on: date) else {
+            return "–"
+        }
+        return steps.formatted()
     }
 }
