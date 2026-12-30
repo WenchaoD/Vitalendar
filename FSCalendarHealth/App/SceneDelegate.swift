@@ -13,6 +13,13 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = .current
         let window = UIWindow(windowScene: windowScene)
+        window.tintColor = Theme.accent
+        #if DEBUG
+        // Lets the screenshot tests ask for dark colors when the simulator does not switch.
+        if ProcessInfo.processInfo.arguments.contains("-dark") {
+            window.overrideUserInterfaceStyle = .dark
+        }
+        #endif
         window.rootViewController = UINavigationController(
             rootViewController: CalendarViewController(calendar: calendar)
         )
