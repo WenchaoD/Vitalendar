@@ -15,9 +15,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "A10000000000000000000007"
-               BuildableName = "FSCalendarHealth.app"
-               BlueprintName = "FSCalendarHealth"
-               ReferencedContainer = "container:FSCalendarHealth.xcodeproj">
+               BuildableName = "Vitalendar.app"
+               BlueprintName = "Vitalendar"
+               ReferencedContainer = "container:Vitalendar.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -35,9 +35,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "A10000000000000000000025"
-               BuildableName = "FSCalendarHealthTests.xctest"
-               BlueprintName = "FSCalendarHealthTests"
-               ReferencedContainer = "container:FSCalendarHealth.xcodeproj">
+               BuildableName = "VitalendarTests.xctest"
+               BlueprintName = "VitalendarTests"
+               ReferencedContainer = "container:Vitalendar.xcodeproj">
             </BuildableReference>
          </TestableReference>
          <TestableReference
@@ -45,9 +45,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "A10000000000000000000035"
-               BuildableName = "FSCalendarHealthUITests.xctest"
-               BlueprintName = "FSCalendarHealthUITests"
-               ReferencedContainer = "container:FSCalendarHealth.xcodeproj">
+               BuildableName = "VitalendarUITests.xctest"
+               BlueprintName = "VitalendarUITests"
+               ReferencedContainer = "container:Vitalendar.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -67,9 +67,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "A10000000000000000000007"
-               BuildableName = "FSCalendarHealth.app"
-               BlueprintName = "FSCalendarHealth"
-               ReferencedContainer = "container:FSCalendarHealth.xcodeproj">
+               BuildableName = "Vitalendar.app"
+               BlueprintName = "Vitalendar"
+               ReferencedContainer = "container:Vitalendar.xcodeproj">
             </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -84,9 +84,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "A10000000000000000000007"
-               BuildableName = "FSCalendarHealth.app"
-               BlueprintName = "FSCalendarHealth"
-               ReferencedContainer = "container:FSCalendarHealth.xcodeproj">
+               BuildableName = "Vitalendar.app"
+               BlueprintName = "Vitalendar"
+               ReferencedContainer = "container:Vitalendar.xcodeproj">
             </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

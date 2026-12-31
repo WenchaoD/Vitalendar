@@ -43,14 +43,14 @@ The time zone of the calendar passed to `StepStore` decides where one day ends a
 
 ## Build and run
 
-The repository and the Xcode project are named FSCalendarHealth. The project was built with Xcode 27.1 and targets iOS 17 or later. Open `FSCalendarHealth.xcodeproj`, choose an iPhone simulator and run. Xcode downloads FSCalendar through Swift Package Manager.
+The repository is named FSCalendarHealth. The project was built with Xcode 27.1 and targets iOS 17 or later. Open `Vitalendar.xcodeproj`, choose an iPhone simulator and run. Xcode downloads FSCalendar through Swift Package Manager.
 
 To run the tests, press Command-U in Xcode, or use the command line with the name of a simulator you have:
 
 ```sh
 xcodebuild test \
-  -project FSCalendarHealth.xcodeproj \
-  -scheme FSCalendarHealth \
+  -project Vitalendar.xcodeproj \
+  -scheme Vitalendar \
   -destination 'platform=iOS Simulator,name=iPhone 18 Pro'
 ```
 

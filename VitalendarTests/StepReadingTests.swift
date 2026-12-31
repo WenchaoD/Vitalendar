@@ -1,5 +1,5 @@
 import XCTest
-@testable import FSCalendarHealth
+@testable import Vitalendar
 
 final class StepReadingTests: XCTestCase {
 
