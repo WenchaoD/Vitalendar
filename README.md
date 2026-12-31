@@ -2,8 +2,6 @@
 
 **Vitalendar: Health Timeline** is a small iOS app that shows daily step counts on a month calendar. It explores how a calendar can handle missing, zero, late and duplicate data without misleading the reader. Built on [FSCalendar](https://github.com/WenchaoD/FSCalendar).
 
-This is an early prototype. Development began on December 30, 2026.
-
 **All data in the app is simulated. It does not read, store or send real health data.**
 
 <p>
