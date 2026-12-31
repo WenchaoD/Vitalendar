@@ -63,7 +63,3 @@ The unit tests cover the data rules and the words. The UI tests run the app and 
 - A stored reading cannot be corrected or deleted. A second reading with the same id is ignored even if its step count differs.
 - Lateness is counted in calendar days, so a reading measured just before midnight and received just after it is one day late.
 - The time zone is read at launch. If it changes while the app is running, days are not regrouped.
-
-## Credits
-
-This app was written with AI assistance (Claude).
